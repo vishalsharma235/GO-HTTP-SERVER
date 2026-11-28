@@ -1,0 +1,8 @@
+# Compiled binaries and test artifacts
+*.exe
+*.test
+*.out
+
+# Logs and temp folders
+logs/
+go-tmp/
