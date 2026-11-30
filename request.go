@@ -8,16 +8,16 @@ import (
 )
 
 type request struct {
-	Method string
-	FileName string
-	HTTPVersion string
-	Host string
-	UserAgent string
+	Method         string
+	FileName       string
+	HTTPVersion    string
+	Host           string
+	UserAgent      string
 	AcceptEncoding string
-	Cookie string
-	Headers map[string]string
-	ContentLength int
-	Body []byte
+	Cookie         string
+	Headers        map[string]string
+	ContentLength  int
+	Body           []byte
 }
 
 func parseRequest(requestBytes []byte) (request, error) {
@@ -41,17 +41,17 @@ func parseRequest(requestBytes []byte) (request, error) {
 	reqlineParts := strings.Fields(lines[0])
 	if len(reqlineParts) != 3 {
 		return req, fmt.Errorf("invalid request line: %s", lines[0])
-	}	
+	}
 	req.Method = reqlineParts[0]
 	req.FileName = reqlineParts[1]
-	req.HTTPVersion = reqlineParts[2]	
+	req.HTTPVersion = reqlineParts[2]
 
-	for _,line := range lines[1:]{
+	for _, line := range lines[1:] {
 		if line == "" {
 			continue
 		}
-		name,value,ok := strings.Cut(line, ":")
-		if !ok{
+		name, value, ok := strings.Cut(line, ":")
+		if !ok {
 			return req, fmt.Errorf("invalid header line: %s", line)
 		}
 		key := strings.TrimSpace(name)
