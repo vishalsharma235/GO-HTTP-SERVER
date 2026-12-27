@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-func TesParseRequestPositive(t *testing.T) {
+func TestParseRequestPositive(t *testing.T) {
 	raw := []byte(
 		"POST /submit HTTP/1.1\r\n" +
 			"Host: localhost:8080\r\n" +
