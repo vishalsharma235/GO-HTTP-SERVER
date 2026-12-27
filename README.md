@@ -49,3 +49,12 @@ GO-HTTP-SERVER/
 │   └── 505_version.html
 ├── public/
 └── logs/
+```
+
+## Build & Run (Windows PowerShell)
+
+```powershell
+go vet ./...
+go test -count=1 -v ./...
+go build -o httpserver.exe .
+.\httpserver.exe
